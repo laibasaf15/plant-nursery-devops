@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evergreen | Plant Nursery Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🌿</span>
+            <div>
+                <h2>Evergreen</h2>
+                <small>Nursery Management</small>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <button class="nav-link active" data-section="dashboard">▦ &nbsp; Dashboard</button>
+        <button class="nav-link" data-section="plants">♧ &nbsp; Plant Inventory</button>
+        <button class="nav-link" data-section="sales">↗ &nbsp; Sales Management</button>
+
+        <div class="sidebar-bottom">
+            <div class="plant-tip">
+                <span>🌱</span>
+                <h4>Grow something beautiful</h4>
+                <p>Healthy plants, happy customers.</p>
+            </div>
+            <small>EVERGREEN NURSERY SYSTEM</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PLANT NURSERY / MANAGEMENT</p>
+                <h1 id="page-heading">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>System online</span>
+                <div class="avatar">EN</div>
+            </div>
+        </header>
+
+        <section id="dashboard-section" class="page-section">
+            <div class="welcome-banner">
+                <div>
+                    <p class="eyebrow light">YOUR NURSERY AT A GLANCE</p>
+                    <h2>A little green goes a long way.</h2>
+                    <p>Manage your plants, monitor stock, and keep your nursery growing.</p>
+                    <button class="button button-light" onclick="showSection('plants')">Manage inventory →</button>
+                </div>
+                <div class="banner-plant">🪴</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total varieties</span><span class="stat-icon">🌿</span></div>
+                    <h2 id="varieties-count">0</h2>
+                    <p>Different plant varieties</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Available stock</span><span class="stat-icon">📦</span></div>
+                    <h2 id="stock-count">0</h2>
+                    <p>Plants currently in inventory</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Low stock alerts</span><span class="stat-icon">⚠️</span></div>
+                    <h2 id="low-stock-count">0</h2>
+                    <p>Plant varieties with 5 or fewer left</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total revenue</span><span class="stat-icon">💰</span></div>
+                    <h2 id="revenue-count">Rs 0</h2>
+                    <p>Revenue from recorded sales</p>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent plant inventory</h3>
+                            <p>Your latest additions to the nursery</p>
+                        </div>
+                        <button class="button button-outline" onclick="showSection('plants')">View all</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Plant</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+                            </thead>
+                            <tbody id="recent-plants">
+                                <tr><td colspan="4" class="empty-state">Loading inventory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel quick-panel">
+                    <h3>Quick actions</h3>
+                    <p>Keep your nursery organized.</p>
+                    <button class="quick-action" onclick="showSection('plants')">
+                        <span>＋</span><div><strong>Add a plant</strong><small>Register a new plant variety</small></div>
+                    </button>
+                    <button class="quick-action" onclick="showSection('sales')">
+                        <span>↗</span><div><strong>Record a sale</strong><small>Update stock after a sale</small></div>
+                    </button>
+                    <div class="care-note">
+                        <span>☀️</span>
+                        <div><strong>Nursery reminder</strong><p>Keep plant care requirements updated to help your team maintain healthy stock.</p></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="plants-section" class="page-section hidden">
+            <div class="section-intro">
+                <div><h2>Plant Inventory</h2><p>Add, search, update, and manage nursery plants.</p></div>
+                <button class="button button-primary" onclick="openPlantForm()">＋ Add new plant</button>
+            </div>
+
+            <div class="toolbar">
+                <input id="plant-search" type="search" placeholder="Search plants by name...">
+                <select id="category-filter">
+                    <option value="">All categories</option>
+                    <option>Indoor</option><option>Outdoor</option><option>Flowering</option>
+                    <option>Succulent</option><option>Herb</option><option>Tree</option>
+                </select>
+            </div>
+
+            <article class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Plant details</th><th>Category</th><th>Price</th><th>Stock</th><th>Sunlight</th><th>Watering</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="plants-table">
+                            <tr><td colspan="7" class="empty-state">Loading plants...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel form-panel hidden" id="plant-form-panel">
+                <div class="panel-heading">
+                    <div><h3 id="plant-form-title">Add a new plant</h3><p>Enter the plant's inventory and care details.</p></div>
+                    <button class="icon-button" onclick="closePlantForm()">✕</button>
+                </div>
+                <form id="plant-form">
+                    <input id="plant-id" type="hidden">
+                    <div class="form-grid">
+                        <label>Plant name *<input id="plant-name" required maxlength="120" placeholder="e.g. Snake Plant"></label>
+                        <label>Category *
+                            <select id="plant-category" required>
+                                <option value="">Select category</option>
+                                <option>Indoor</option><option>Outdoor</option><option>Flowering</option>
+                                <option>Succulent</option><option>Herb</option><option>Tree</option>
+                            </select>
+                        </label>
+                        <label>Price (PKR) *<input id="plant-price" type="number" min="0.01" step="0.01" required placeholder="e.g. 850"></label>
+                        <label>Quantity in stock *<input id="plant-quantity" type="number" min="0" step="1" required placeholder="e.g. 25"></label>
+                        <label>Sunlight requirement
+                            <select id="plant-sunlight"><option value="">Select requirement</option><option>Full sun</option><option>Partial sunlight</option><option>Shade</option></select>
+                        </label>
+                        <label>Watering frequency
+                            <select id="plant-watering"><option value="">Select frequency</option><option>Daily</option><option>Every 2-3 days</option><option>Weekly</option><option>When soil is dry</option></select>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="button button-outline" onclick="closePlantForm()">Cancel</button>
+                        <button type="submit" class="button button-primary">Save plant</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <section id="sales-section" class="page-section hidden">
+            <div class="section-intro">
+                <div><h2>Sales Management</h2><p>Record customer purchases and track nursery revenue.</p></div>
+            </div>
+
+            <article class="panel sales-form-panel">
+                <h3>Record a plant sale</h3>
+                <p>Select a plant and quantity. The system will calculate the total and update inventory.</p>
+                <form id="sale-form">
+                    <div class="form-grid">
+                        <label>Plant *
+                            <select id="sale-plant" required><option value="">Load available plants...</option></select>
+                        </label>
+                        <label>Quantity sold *
+                            <input id="sale-quantity" type="number" min="1" step="1" required placeholder="Enter quantity">
+                        </label>
+                    </div>
+                    <div class="sale-total"><span>Estimated total</span><strong id="sale-total">Rs 0.00</strong></div>
+                    <button type="submit" class="button button-primary">Confirm sale</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading"><div><h3>Sales history</h3><p>Previously recorded transactions</p></div></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Sale ID</th><th>Plant</th><th>Quantity</th><th>Unit price</th><th>Total</th><th>Date</th></tr></thead>
+                        <tbody id="sales-table"><tr><td colspan="6" class="empty-state">Loading sales...</td></tr></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <div id="toast" class="toast hidden" role="status"></div>
+        <footer>Evergreen Plant Nursery Management System <span>Inventory · Sales · Plant care</span></footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

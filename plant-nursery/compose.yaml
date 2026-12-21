@@ -1,0 +1,34 @@
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_demo_change_me
+      MYSQL_DATABASE: nursery_db
+      MYSQL_USER: nursery_user
+      MYSQL_PASSWORD: nursery_pass
+    volumes:
+      - nursery_data:/var/lib/mysql
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_USER: nursery_user
+      DB_PASSWORD: nursery_pass
+      DB_NAME: nursery_db
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  nursery_data:
