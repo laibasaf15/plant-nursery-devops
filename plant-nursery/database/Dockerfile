@@ -1,0 +1,5 @@
+﻿FROM mysql:8.0
+
+ENV MYSQL_DATABASE=nursery_db
+
+EXPOSE 3306

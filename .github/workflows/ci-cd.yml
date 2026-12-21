@@ -43,6 +43,15 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Build and push database image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./plant-nursery/database
+          push: true
+          tags: |
+            laiba15/plant-nursery-database:latest
+            laiba15/plant-nursery-database:${{ github.sha }}
+
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
@@ -77,6 +86,9 @@ jobs:
 
       - name: Apply Kubernetes configuration
         run: kubectl apply -f k8s/plant-nursery.yaml
+
+      - name: Deploy updated database image
+        run: kubectl set image deployment/mysql mysql=laiba15/plant-nursery-database:${{ github.sha }}
 
       - name: Deploy updated backend image
         run: kubectl set image deployment/backend backend=laiba15/plant-nursery-backend:${{ github.sha }}

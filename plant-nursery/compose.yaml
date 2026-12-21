@@ -1,7 +1,7 @@
-
-services:
+﻿services:
   db:
-    image: mysql:8.0
+    build: ./database
+    image: plant-nursery-database:latest
     environment:
       MYSQL_ROOT_PASSWORD: root_demo_change_me
       MYSQL_DATABASE: nursery_db
